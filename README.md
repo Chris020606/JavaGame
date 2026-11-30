@@ -17,7 +17,7 @@ The gates of Aethelgard are still holding. Six people are stranded beyond them. 
 
 | Ash Warden | Frozen Pass | Citadel townsfolk |
 | --- | --- | --- |
-| [![Ash Warden](docs/atlas/warden-02cbfe13.webp)](https://chris020606.github.io/JavaGame/#enemies) | [![Frozen Pass](docs/atlas/pass-c486b555.webp)](https://chris020606.github.io/JavaGame/#maps) | [![Citadel townsfolk](docs/atlas/townsfolk-64b14f5f.jpg)](https://chris020606.github.io/JavaGame/#people) |
+| [![Ash Warden](docs/atlas/warden-02cbfe13.webp)](https://chris020606.github.io/JavaGame/#enemies) | [![Frozen Pass](docs/atlas/pass-c486b555.webp)](https://chris020606.github.io/JavaGame/#maps) | [![Citadel townsfolk](docs/atlas/townsfolk-alden.jpg)](https://chris020606.github.io/JavaGame/#people) |
 
 [Explore the illustrated field guide](https://chris020606.github.io/JavaGame/) · [Maps](https://chris020606.github.io/JavaGame/#maps) · [Bosses & enemies](https://chris020606.github.io/JavaGame/#enemies) · [Citadel](https://chris020606.github.io/JavaGame/#citadel) · [Meet the townsfolk](https://chris020606.github.io/JavaGame/#people)
 
@@ -49,7 +49,7 @@ Line up your targets and send a bolt through the whole rank. Save mana for the n
 
 Meet the three class mentors, restock with Torvald, and find Commander Sean at the expedition gate.
 
-![The mentors, merchant and commander](docs/atlas/townsfolk-64b14f5f.jpg)
+![The mentors, merchant and commander](docs/atlas/townsfolk-alden.jpg)
 
 Bring these six survivors back through the Beacon to see them in the streets of Aethelgard.
 
