@@ -32,9 +32,9 @@ public class CitadelHubTest {
         assertTrue(caravan.isNear(-2.5f, 15.5f, 1.0f));
         assertFalse(caravan.isSurvivor());
 
-        // Archer Mentor Diana at (-7.5, 0, -5.5)
+        // Archer Mentor Alden at (-7.5, 0, -5.5)
         CitadelNpc archer = CitadelNpc.ARCHER;
-        assertTrue(archer.npcName().contains("Diana"));
+        assertTrue(archer.npcName().contains("Alden"));
         assertTrue(archer.isNear(-7.5f, -5.5f, 1.0f));
         assertFalse(archer.isSurvivor());
     }
@@ -283,7 +283,7 @@ public class CitadelHubTest {
         assertEquals("resources/outpost/raider.glb", CitadelNpc.COMMANDER.modelPath());
         assertTrue(CitadelNpc.COMMANDER.isNear(2.6f, 29.5f, 1.0f));
 
-        // Diana the Huntress is the dedicated Archer Mentor at the central sanctuary range (-7.5,
+        // Alden the Ranger is the dedicated Archer Mentor at the central sanctuary range (-7.5,
         // -5.5)
         assertEquals(HeroClass.ARCHER, CitadelNpc.ARCHER.mentorClass());
         assertTrue(CitadelNpc.ARCHER.isNear(-7.5f, -5.5f, 1.0f));

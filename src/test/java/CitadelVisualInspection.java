@@ -240,9 +240,9 @@ public class CitadelVisualInspection {
             renderFrames(game, 20);
             capture(game, outDir.resolve("09_residential_district.png").toString());
 
-            // 10. Capture Diana the Huntress & Central Archery Range at (-7.5, -5.5)
+            // 10. Capture Alden the Ranger & Central Archery Range at (-7.5, -5.5)
             game.getPlayer().getPosition().x(-5.2f).y(0).z(-4.2f);
-            game.getPlayer().getRotation().y(-135f); // Facing Northwest towards Diana
+            game.getPlayer().getRotation().y(-135f); // Facing Northwest towards Alden
             if (cam != null) {
                 cam.setYaw(135f);
                 cam.setPitch(16f);

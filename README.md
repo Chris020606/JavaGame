@@ -33,7 +33,7 @@ Break a raider’s guard with a heavy strike, then parry the counterattack. Find
 
 ### Archer
 
-Keep moving between shots. Trade your bow for a hand crossbow or the heavier siege crossbow. Find **Diana the Huntress** in Aethelgard for weapons and armor.
+Keep moving between shots. Trade your bow for a hand crossbow or the heavier siege crossbow. Find **Alden the Ranger** in Aethelgard for weapons and armor.
 
 ![Archer weapons and all twelve armor pieces](docs/atlas/archer-collection.jpg)
 
@@ -67,7 +67,7 @@ Bring these six survivors back through the Beacon to see them in the streets of 
 
 The wave display tracks enemies in the field and incoming reinforcements. Enemies arrive in waves. Scouts flank, brutes push toward the center, and enemy archers try to keep their distance. Watch their attack warnings, protect the sanctuary, and leave yourself enough room to dodge.
 
-Return to your class mentor in Aethelgard to forge weapons and individual armor pieces. Goran equips Warriors, Lady Elyndra equips Mages, and Diana equips Archers. Mix your gear and compare its power or defense before equipping it.
+Return to your class mentor in Aethelgard to forge weapons and individual armor pieces. Goran equips Warriors, Lady Elyndra equips Mages, and Alden equips Archers. Mix your gear and compare its power or defense before equipping it.
 
 Torvald sells potions and permanent caravan upgrades in Market Square. Rescue six stranded citizens across the campaign and watch them settle into the city. Select a returned citizen in the rescue ledger and choose **Find in City** to follow their marker through the streets. Boss victories award XP and crystals; new equipment comes from your mentor.
 

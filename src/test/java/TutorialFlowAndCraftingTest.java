@@ -167,7 +167,7 @@ public class TutorialFlowAndCraftingTest {
             hub.closeNpc();
             assertNull(hub.activeNpc());
 
-            // 3. Diana Swiftflight (Archer Mentor)
+            // 3. Alden Swiftflight (Archer Mentor)
             CitadelNpc archer = CitadelNpc.ARCHER;
             assertTrue(archer.isNear(-7.5f, -5.5f, 1.0f));
             hub.openNpc(archer, p);

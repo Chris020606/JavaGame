@@ -2742,7 +2742,7 @@ public class Game {
                         : switch (progress.heroClass()) {
                             case WARRIOR -> "Find Goran at the forge west of the main road.";
                             case ARCHER ->
-                                    "Find Diana by the archery targets northwest of the square.";
+                                    "Find Alden by the archery targets northwest of the square.";
                             case MAGE -> "Find Lady Elyndra in the sanctum east of the main road.";
                         };
         int width = 470, x = (GetScreenWidth() - width) / 2, y = 194;

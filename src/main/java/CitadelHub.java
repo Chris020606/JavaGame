@@ -668,7 +668,7 @@ public final class CitadelHub implements AutoCloseable {
         props.add(new PropPlacement(crateABigModel, -4.2f, -6.5f, 20f, 1.8f));
         props.add(new PropPlacement(palletModel, -4.2f, -8.0f, 0f, 1.6f));
 
-        // Diana the Huntress archery range props (framing Diana at -7.5, -5.5)
+        // Alden the Ranger archery range props (framing Alden at -7.5, -5.5)
         props.add(new PropPlacement(targetModel, -10.5f, -5.5f, 90f, 2.5f));
         props.add(new PropPlacement(targetModel, -10.5f, -3.8f, 90f, 2.5f));
         props.add(new PropPlacement(bucketArrowsModel, -8.8f, -6.8f, 0f, 1.6f));
@@ -1532,7 +1532,7 @@ public final class CitadelHub implements AutoCloseable {
                 pz,
                 WHITE);
 
-        // Diana the Huntress (Archer Mentor) at Central Archery Range (-7.5, 0, -5.5)
+        // Alden the Ranger (Archer Mentor) at Central Archery Range (-7.5, 0, -5.5)
         int archerAnim = animationIndex(rangerAnims, rangerAnimCount, "Ranged_Bow_Idle");
         drawNpcCharacter(
                 CitadelNpc.ARCHER,

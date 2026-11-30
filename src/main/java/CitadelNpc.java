@@ -52,7 +52,7 @@ public enum CitadelNpc {
             "The trade routes through the frost valleys are perilous, but as long as the Citadel"
                     + " stands and the Beacon burns, our caravans will keep supply lines open."),
     ARCHER(
-            "Diana the Huntress",
+            "Alden the Ranger",
             "ARCHER MENTOR & FLETCHER",
             -7.5f,
             0,
