@@ -50,7 +50,8 @@ public class Player extends Entity {
     }
 
     private PlayerAnimation rangedIdle() {
-        return crossbow ? crossbowClip(PlayerAnimation.CROSSBOW_IDLE) : PlayerAnimation.BOW_IDLE;
+        if (!crossbow) return PlayerAnimation.BOW_REST;
+        return weaponTier == 2 ? PlayerAnimation.HANDBOW_REST : PlayerAnimation.SIEGEBOW_REST;
     }
 
     public void setWeaponStyle(int style) {

@@ -1,6 +1,9 @@
 package Entities;
 
 public enum PlayerAnimation {
+    BOW_REST("Bow_Rest"),
+    HANDBOW_REST("Handbow_Rest"),
+    SIEGEBOW_REST("Siegebow_Rest"),
     HAND_CROSSBOW_IDLE("Ranged_1H_Aiming"),
     HAND_CROSSBOW_SHOOT("Ranged_1H_Shoot"),
     HAND_CROSSBOW_RELOAD("Ranged_1H_Reload"),

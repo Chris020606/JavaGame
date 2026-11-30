@@ -116,6 +116,13 @@ for hero, file in [
                 if tier == 1
                 else [0.12, 0.72, 0.68, 1] if tier == 2 else [0.93, 0.61, 0.19, 1]
             )
+            if hero == "archer":
+                # Dyed leather and muted bindings keep the ranger silhouette readable.
+                metal, trim = {
+                    1: ([0.32, 0.26, 0.19, 1], [0.53, 0.42, 0.27, 1]),
+                    2: ([0.16, 0.29, 0.41, 1], [0.39, 0.52, 0.56, 1]),
+                    3: ([0.18, 0.30, 0.26, 1], [0.65, 0.48, 0.24, 1]),
+                }[tier]
             d["materials"] = [
                 {
                     "name": "Fitted metal",

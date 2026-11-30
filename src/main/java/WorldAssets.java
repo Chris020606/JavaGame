@@ -1318,7 +1318,8 @@ public final class WorldAssets implements AutoCloseable {
     }
 
     public void drawArmor(Player player, Progression progress) {
-        surface(.35f, .55f);
+        if (progress.heroClass() == HeroClass.ARCHER) surface(.78f, .12f);
+        else surface(.35f, .55f);
         for (ArmorSlot slot : ArmorSlot.values()) {
             int tier = progress.armorTier(slot);
             if (tier == 0) continue;

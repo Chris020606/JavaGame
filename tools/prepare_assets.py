@@ -92,7 +92,7 @@ def ranged_locomotion(d, b, player=False):
             ("Backward", "Walking_Backwards"),
             ("Left", "Running_Strafe_Left"),
             ("Right", "Running_Strafe_Right"),
-        ]:
+        ] + ([("Rest", "Melee_Unarmed_Idle")] if player else []):
             if source not in animations:
                 continue
             anim = copy.deepcopy(animations[source])
