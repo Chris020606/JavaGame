@@ -1602,7 +1602,19 @@ public final class WorldAssets implements AutoCloseable {
                             .m13(pose.translation().y())
                             .m14(pose.translation().z())
                             .m15(1);
-            if (flip) {
+            if (weapon == stringBow || weapon == handCrossbow || weapon == crossbow) {
+                // The hand supplies the grip position. The character's yaw supplies aim:
+                // rotating the firing axis with the wrist tips it into the ground.
+                float size = weapon == handCrossbow ? .56f : .88f;
+                m = MatrixScale(size, size, size);
+                if (weapon == stringBow) {
+                    // Local X spans the bow's limbs. Stand them upright around forward Z.
+                    m.m0(0).m1(size).m4(-size).m5(0);
+                }
+                m.m12(pose.translation().x())
+                        .m13(pose.translation().y())
+                        .m14(pose.translation().z());
+            } else if (flip) {
                 // In Fantasy Weapons Bits, bows have limbs extending along local X,
                 // shoot direction along +Z (string toward -Z), and lateral width along Y.
                 // Map local X to slot bone col 2 (limb vertical),
@@ -1614,11 +1626,6 @@ public final class WorldAssets implements AutoCloseable {
                 m.m0(c2x).m1(c2y).m2(c2z);
                 m.m4(c1x).m5(c1y).m6(c1z);
                 m.m8(-c0x).m9(-c0y).m10(-c0z);
-            }
-            // Scale the upgraded weapon around its grip, preserving the animated hand position.
-            if (weapon == stringBow || weapon == handCrossbow || weapon == crossbow) {
-                float size = weapon == handCrossbow ? .56f : .88f;
-                m = MatrixMultiply(MatrixScale(size, size, size), m);
             }
             weapon.transform(m);
             DrawModelEx(weapon, position, axisUp, facing, v(scale, scale, scale), tint);
