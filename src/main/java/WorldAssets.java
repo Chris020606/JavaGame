@@ -1318,7 +1318,8 @@ public final class WorldAssets implements AutoCloseable {
     }
 
     public void drawArmor(Player player, Progression progress) {
-        if (progress.heroClass() == HeroClass.ARCHER) surface(.78f, .12f);
+        if (progress.heroClass() == HeroClass.MAGE) surface(.86f, .06f);
+        else if (progress.heroClass() == HeroClass.ARCHER) surface(.78f, .12f);
         else surface(.35f, .55f);
         for (ArmorSlot slot : ArmorSlot.values()) {
             int tier = progress.armorTier(slot);
@@ -1545,13 +1546,9 @@ public final class WorldAssets implements AutoCloseable {
             float scale) {
         lightModel(weapon);
         surface(.3f, .45f);
-        boolean left =
-                weapon == bow
-                        || weapon == stringBow
-                        || weapon == handCrossbow
-                        || weapon == crossbow;
+        boolean left = weapon == bow || weapon == stringBow;
         float weaponScale = scale;
-        if (left) {
+        if (weapon == bow) {
             weaponScale *= 0.88f;
         } else if (weapon == dawnblade) {
             weaponScale *= 0.78f;
@@ -1617,6 +1614,11 @@ public final class WorldAssets implements AutoCloseable {
                 m.m0(c2x).m1(c2y).m2(c2z);
                 m.m4(c1x).m5(c1y).m6(c1z);
                 m.m8(-c0x).m9(-c0y).m10(-c0z);
+            }
+            // Scale the upgraded weapon around its grip, preserving the animated hand position.
+            if (weapon == stringBow || weapon == handCrossbow || weapon == crossbow) {
+                float size = weapon == handCrossbow ? .56f : .88f;
+                m = MatrixMultiply(MatrixScale(size, size, size), m);
             }
             weapon.transform(m);
             DrawModelEx(weapon, position, axisUp, facing, v(scale, scale, scale), tint);

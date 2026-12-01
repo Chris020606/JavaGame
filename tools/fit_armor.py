@@ -123,13 +123,20 @@ for hero, file in [
                     2: ([0.16, 0.29, 0.41, 1], [0.39, 0.52, 0.56, 1]),
                     3: ([0.18, 0.30, 0.26, 1], [0.65, 0.48, 0.24, 1]),
                 }[tier]
+            elif hero == "mage":
+                # Keep the robe matte and reserve contrasting color for its bands and hat.
+                metal, trim = {
+                    1: ([0.25, 0.24, 0.36, 1], [0.61, 0.58, 0.68, 1]),
+                    2: ([0.16, 0.23, 0.40, 1], [0.43, 0.64, 0.72, 1]),
+                    3: ([0.31, 0.18, 0.37, 1], [0.77, 0.60, 0.32, 1]),
+                }[tier]
             d["materials"] = [
                 {
                     "name": "Fitted metal",
                     "pbrMetallicRoughness": {
                         "baseColorFactor": metal,
-                        "metallicFactor": 0.65,
-                        "roughnessFactor": 0.36,
+                        "metallicFactor": 0.06 if hero == "mage" else 0.65,
+                        "roughnessFactor": 0.86 if hero == "mage" else 0.36,
                     },
                 },
                 {
