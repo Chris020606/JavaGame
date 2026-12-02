@@ -35,7 +35,7 @@ Break a raider’s guard with a heavy strike, then parry the counterattack. Find
 
 Keep moving between shots. Trade your bow for a hand crossbow or the heavier siege crossbow. Find **Alden the Ranger** in Aethelgard for weapons and armor.
 
-![Archer weapons and all twelve armor pieces](docs/atlas/archer-collection.jpg)
+![Archer weapons and all twelve armor pieces](docs/atlas/archer-collection.jpg?view=profile)
 
 ### Mage
 

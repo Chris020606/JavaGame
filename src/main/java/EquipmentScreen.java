@@ -97,6 +97,16 @@ public final class EquipmentScreen implements AutoCloseable {
                                 .up(new Vector3().y(1))
                                 .fovy(34)
                                 .projection(CAMERA_PERSPECTIVE);
+                if (item < 4 && progress.heroClass() == HeroClass.ARCHER) {
+                    // Show the curve of a bow and the stock and limbs of a crossbow.
+                    if (item < 2) itemCamera._position().x(distance).y(.18f).z(distance * .14f);
+                    else
+                        itemCamera
+                                ._position()
+                                .x(distance * .47f)
+                                .y(distance * .85f)
+                                .z(distance * .49f);
+                }
                 BeginTextureMode(thumbnails[item]);
                 ClearBackground(new Color().a((byte) 0));
                 BeginMode3D(itemCamera);
