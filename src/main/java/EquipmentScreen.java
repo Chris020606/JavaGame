@@ -81,7 +81,7 @@ public final class EquipmentScreen implements AutoCloseable {
                 float distance =
                         item < 4
                                 ? (progress.heroClass() == HeroClass.ARCHER && item >= 2
-                                        ? 1.7f
+                                        ? (item == 3 ? 3.8f : 2.4f)
                                         : 4.3f)
                                 : slot(item) == ArmorSlot.HEAD
                                         ? 2.7f

@@ -101,11 +101,11 @@ public final class WorldAssets implements AutoCloseable {
     private final Model dawnblade =
             LoadModel(AssetPaths.path("resources/outpost/weapons/sword_E.gltf"));
     private final Model stringBow =
-            LoadModel(AssetPaths.path("resources/outpost/weapons/bow_A_withString.gltf"));
-    private final Model handCrossbow =
-            LoadModel(AssetPaths.path("resources/outpost/weapons/bow_B.gltf"));
-    private final Model crossbow =
             LoadModel(AssetPaths.path("resources/outpost/weapons/bow_B_withString.gltf"));
+    private final Model handCrossbow =
+            LoadModel(AssetPaths.path("resources/outpost/equipment/hand-crossbow.obj"));
+    private final Model crossbow =
+            LoadModel(AssetPaths.path("resources/outpost/equipment/siege-crossbow.obj"));
     private final Model wand = LoadModel(AssetPaths.path("resources/outpost/weapons/wand_A.gltf"));
     private final int[] count = new int[1];
     private final ModelAnimation animations =
@@ -1464,7 +1464,7 @@ public final class WorldAssets implements AutoCloseable {
         model.transform(MatrixIdentity());
         lightModel(model);
         boolean bow = item < 4 && progress.heroClass() == HeroClass.ARCHER;
-        DrawModelEx(model, v(0, 0, 0), axisZ, bow ? 90 : 0, unitScale, WHITE);
+        DrawModelEx(model, v(0, 0, 0), axisZ, bow && item < 2 ? 90 : 0, unitScale, WHITE);
         model.transform(original);
     }
 

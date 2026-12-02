@@ -91,3 +91,47 @@ m.peak(0, 1.66, 0, 0.40, 0.52, "gem")
 m.peak(-0.27, 1.40, 0, 0.14, 0.60)
 m.peak(0.27, 1.40, 0, 0.14, 0.60)
 m.save("dawnstaff")
+
+# Crossbow rails follow +Z. Limb tips sweep back toward the latch at the grip.
+(out / "crossbows.mtl").write_text(
+    "newmtl walnut\nKd 0.44 0.24 0.12\nnewmtl steel\nKd 0.40 0.48 0.55\n"
+    "newmtl brass\nKd 0.88 0.60 0.25\nnewmtl cord\nKd 0.78 0.73 0.62\n"
+)
+
+
+def spar(mesh, start, end, width, height, material):
+    dx, dz = end[0] - start[0], end[2] - start[2]
+    length = math.hypot(dx, dz)
+    nx, nz = -dz / length * width / 2, dx / length * width / 2
+    rings = [
+        [
+            (cx + side * nx, cy + up * height / 2, cz + side * nz)
+            for side, up in [(1, -1), (1, 1), (-1, 1), (-1, -1)]
+        ]
+        for cx, cy, cz in [start, end]
+    ]
+    for i in range(4):
+        j = (i + 1) % 4
+        mesh.face([rings[0][i], rings[1][i], rings[1][j], rings[0][j]], material)
+    mesh.face(rings[0], material)
+    mesh.face(rings[1][::-1], material)
+
+
+for siege in [False, True]:
+    m = Mesh(3)
+    m.lines[0] = "mtllib crossbows.mtl"
+    nose = 0.95 if siege else 0.52
+    span = 0.90 if siege else 0.60
+    m.box(0, 0.04, nose / 2 - 0.08, 0.17, 0.13, nose + 0.16, "walnut")
+    m.box(0, -0.07, 0, 0.13, 0.31, 0.16, "walnut")
+    m.box(0, 0.13, nose / 2, 0.065, 0.05, nose, "steel")
+    if siege:
+        spar(m, (0, 0.02, -0.07), (0, -0.10, -0.55), 0.23, 0.19, "walnut")
+    for side in [-1, 1]:
+        for y in [0.02, 0.17] if siege else [0.10]:
+            elbow = (side * span * 0.55, y, nose - 0.10)
+            tip = (side * span, y, nose * 0.49)
+            spar(m, (0, y, nose), elbow, 0.12, 0.08, "brass" if siege else "steel")
+            spar(m, elbow, tip, 0.075, 0.055, "steel")
+            spar(m, tip, (0, y, 0.04), 0.018, 0.018, "cord")
+    m.save("siege-crossbow" if siege else "hand-crossbow")

@@ -1,0 +1,8 @@
+newmtl walnut
+Kd 0.44 0.24 0.12
+newmtl steel
+Kd 0.40 0.48 0.55
+newmtl brass
+Kd 0.88 0.60 0.25
+newmtl cord
+Kd 0.78 0.73 0.62
