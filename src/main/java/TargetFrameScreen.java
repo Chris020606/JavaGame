@@ -13,7 +13,7 @@ public final class TargetFrameScreen {
     }
 
     public void draw(Enemy target, float distance, String focusKey, boolean practice) {
-        if (target == null || GetScreenWidth() < 1000) {
+        if (target == null) {
             lastTarget = null;
             targetGhostHealth = -1;
             return;
@@ -35,9 +35,15 @@ public final class TargetFrameScreen {
             }
         }
 
-        int x = GetScreenWidth() - 290;
-        int y = GetScreenHeight() - 222;
-        Menu.panel(x, y, 274, 120);
+        boolean compact = GetScreenWidth() < 1000;
+        int width = compact ? 260 : 274;
+        int contentWidth = width - 24;
+        int right = width - 13;
+        int x = GetScreenWidth() - width - 16;
+        // Compact windows omit the radar. Keep target warnings below the encounter
+        // heading and above the mastery hint, away from the hero and Beacon panels.
+        int y = compact ? 118 : GetScreenHeight() - 222;
+        Menu.panel(x, y, width, 120);
         String badge = practice ? "" : target.boss() ? "BOSS / " : "";
         String name =
                 practice
@@ -46,9 +52,9 @@ public final class TargetFrameScreen {
                                 ? (target.king ? "HOLLOW KING" : "ASH WARDEN")
                                 : target.label();
         Color heading = target.boss() || target.elite ? Menu.GOLD : Menu.TEXT;
-        Menu.fittedText(badge + name, x + 12, y + 9, 206, 17, heading);
+        Menu.fittedText(badge + name, x + 12, y + 9, width - 68, compact ? 15 : 17, heading);
         String range = Math.round(distance) + "m";
-        Menu.text(range, x + 261 - Menu.measure(range, 13), y + 12, 13, Menu.MUTED);
+        Menu.text(range, x + right - Menu.measure(range, 13), y + 12, 13, Menu.MUTED);
         // Training partners use artificial health internally.
         Menu.text(
                 practice ? "Safe practice" : target.undead ? "Undead" : "Humanoid",
@@ -58,9 +64,16 @@ public final class TargetFrameScreen {
                 Menu.MUTED);
         if (!practice) {
             String hp = Math.round(target.health) + " / " + Math.round(target.maxHealth) + " HP";
-            Menu.text(hp, x + 261 - Menu.measure(hp, 13), y + 34, 13, Menu.TEXT);
+            Menu.text(hp, x + right - Menu.measure(hp, 13), y + 34, 13, Menu.TEXT);
         }
-        Menu.bar(x + 12, y + 55, 250, target.health, targetGhostHealth, target.maxHealth, Menu.RED);
+        Menu.bar(
+                x + 12,
+                y + 55,
+                contentWidth,
+                target.health,
+                targetGhostHealth,
+                target.maxHealth,
+                Menu.RED);
         if (target.attackTime > .25f) {
             // Damage resolves with .25 seconds remaining; display time until impact, not clip end.
             String move =
@@ -86,12 +99,12 @@ public final class TargetFrameScreen {
                             : target.boss() && !target.bossMove.parryable ? Menu.RED : Menu.GOLD;
             int tenths = (int) Math.ceil((target.attackTime - .25f) * 10);
             String timer = tenths / 10 + "." + tenths % 10 + "s";
-            Menu.text(timer, x + 261 - Menu.measure(timer, 13), y + 74, 13, castColor);
-            Menu.fittedText(move, x + 12, y + 74, 208, 14, castColor);
+            Menu.text(timer, x + right - Menu.measure(timer, 13), y + 74, 13, castColor);
+            Menu.fittedText(move, x + 12, y + 74, width - 66, 14, castColor);
             Menu.bar(
                     x + 12,
                     y + 101,
-                    250,
+                    contentWidth,
                     AttackTelegraph.progress(target.attackTime, target.attackDuration()),
                     1,
                     castColor);
@@ -102,7 +115,7 @@ public final class TargetFrameScreen {
                             : focusKey + " / CYCLE TARGET",
                     x + 12,
                     y + 82,
-                    250,
+                    contentWidth,
                     12,
                     target.boss() && target.enraged() ? Menu.RED : Menu.MUTED);
     }
