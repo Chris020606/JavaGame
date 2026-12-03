@@ -69,6 +69,9 @@ public class Game {
     private float hitPause, hitMarker;
     private float sanctuaryGhostHealth = -1, sanctuaryGhostDelay, beaconHitTime;
     private float bossGhostHealth = -1, bossGhostDelay;
+    private Enemy presentedBoss;
+    private boolean presentedEnrage;
+    private float bossPhaseTime;
     private boolean activeHeavy, activeCharged;
     private String lastDiscoveredLandmark = "";
     private float landmarkBannerTime;
@@ -2669,6 +2672,18 @@ public class Game {
                     sceneManager.getOpenScene().getCameraController().getCamera());
         }
 
+        Enemy currentBoss = activeBoss();
+        if (presentedBoss != currentBoss) {
+            presentedBoss = currentBoss;
+            presentedEnrage = currentBoss != null && currentBoss.enraged();
+            bossPhaseTime = 0;
+            bossGhostHealth = -1;
+        }
+        if (currentBoss != null && currentBoss.enraged() && !presentedEnrage) {
+            presentedEnrage = true;
+            bossPhaseTime = 3;
+        }
+        bossPhaseTime = Math.max(0, bossPhaseTime - dt);
         for (Enemy enemy : enemies)
             if (enemy.boss() && enemy.health > 0) {
                 if (bossGhostHealth < 0 || enemy.health >= bossGhostHealth) {
@@ -2688,7 +2703,16 @@ public class Game {
                                                         * dt);
                     }
                 }
-                Menu.panel(w / 2 - 170, 114, 340, 72);
+                boolean phaseWarning = bossPhaseTime > 0;
+                Menu.panel(w / 2 - 170, 114, 340, phaseWarning ? 100 : 72);
+                if (enemy.enraged()) {
+                    float pulse = .35f + .25f * (float) Math.sin(GetTime() * 5);
+                    DrawRectangleLines(
+                            w / 2 - 170, 114, 340, phaseWarning ? 100 : 72, Fade(Menu.RED, pulse));
+                }
+                if (phaseWarning) {
+                    Menu.center("PHASE II / ENRAGED", w / 2, 188, 16, Menu.RED);
+                }
                 Menu.center(
                         (wave == 10 ? "HOLLOW KING" : wave == 5 ? "ASH WARDEN" : "WARLORD")
                                 + "  /  "
