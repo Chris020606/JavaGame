@@ -2684,63 +2684,80 @@ public class Game {
             bossPhaseTime = 3;
         }
         bossPhaseTime = Math.max(0, bossPhaseTime - dt);
-        for (Enemy enemy : enemies)
-            if (enemy.boss() && enemy.health > 0) {
-                if (bossGhostHealth < 0 || enemy.health >= bossGhostHealth) {
-                    bossGhostHealth = enemy.health;
-                    bossGhostDelay = 0;
-                } else {
-                    bossGhostDelay += dt;
-                    if (bossGhostDelay >= 0.28f) {
-                        bossGhostHealth =
-                                Math.max(
-                                        enemy.health,
-                                        bossGhostHealth
-                                                - Math.max(
-                                                                40f,
-                                                                (bossGhostHealth - enemy.health)
-                                                                        * 4.5f)
-                                                        * dt);
-                    }
+        if (currentBoss != null) {
+            Enemy enemy = currentBoss;
+            if (bossGhostHealth < 0 || enemy.health >= bossGhostHealth) {
+                bossGhostHealth = enemy.health;
+                bossGhostDelay = 0;
+            } else {
+                bossGhostDelay += dt;
+                if (bossGhostDelay >= 0.28f) {
+                    bossGhostHealth =
+                            Math.max(
+                                    enemy.health,
+                                    bossGhostHealth
+                                            - Math.max(40f, (bossGhostHealth - enemy.health) * 4.5f)
+                                                    * dt);
                 }
-                boolean phaseWarning = bossPhaseTime > 0;
-                Menu.panel(w / 2 - 170, 114, 340, phaseWarning ? 100 : 72);
-                if (enemy.enraged()) {
-                    float pulse = .35f + .25f * (float) Math.sin(GetTime() * 5);
-                    DrawRectangleLines(
-                            w / 2 - 170, 114, 340, phaseWarning ? 100 : 72, Fade(Menu.RED, pulse));
-                }
-                if (phaseWarning) {
-                    Menu.center("PHASE II / ENRAGED", w / 2, 188, 16, Menu.RED);
-                }
-                Menu.center(
-                        (wave == 10 ? "HOLLOW KING" : wave == 5 ? "ASH WARDEN" : "WARLORD")
-                                + "  /  "
-                                + (int) enemy.health
-                                + " HP",
-                        w / 2,
-                        121,
-                        18,
-                        Menu.GOLD);
-                Menu.bar(
-                        w / 2 - 154,
-                        151,
-                        308,
-                        enemy.health,
-                        bossGhostHealth,
-                        enemy.maxHealth,
-                        Menu.RED);
-                Menu.center(
-                        (enemy.enraged() ? "ENRAGED / " : "")
-                                + enemy.moveLabel()
-                                + (enemy.bossMove.parryable
-                                        ? " / PARRY OR EVADE"
-                                        : " / UNBLOCKABLE"),
-                        w / 2,
-                        164,
-                        12,
-                        Menu.GOLD);
             }
+            boolean phaseWarning = bossPhaseTime > 0;
+            Menu.panel(w / 2 - 170, 114, 340, phaseWarning ? 100 : 72);
+            if (enemy.enraged()) {
+                float pulse = .35f + .25f * (float) Math.sin(GetTime() * 5);
+                DrawRectangleLines(
+                        w / 2 - 170, 114, 340, phaseWarning ? 100 : 72, Fade(Menu.RED, pulse));
+            }
+            if (phaseWarning) {
+                Menu.center("PHASE II / ENRAGED", w / 2, 188, 16, Menu.RED);
+            }
+            Menu.center(
+                    (wave == 10 ? "HOLLOW KING" : wave == 5 ? "ASH WARDEN" : "WARLORD")
+                            + "  /  "
+                            + (int) enemy.health
+                            + " HP",
+                    w / 2,
+                    121,
+                    18,
+                    Menu.GOLD);
+            Menu.bar(
+                    w / 2 - 154,
+                    151,
+                    308,
+                    enemy.health,
+                    bossGhostHealth,
+                    enemy.maxHealth,
+                    Menu.RED);
+            if (enemy.attackTime > .25f) {
+                Color castColor = enemy.bossMove.parryable ? Menu.GOLD : Menu.RED;
+                int tenths = (int) Math.ceil((enemy.attackTime - .25f) * 10);
+                String response = enemy.bossMove.parryable ? "PARRY OR EVADE" : "EVADE";
+                Menu.center(
+                        enemy.moveLabel()
+                                + " / "
+                                + response
+                                + " / "
+                                + tenths / 10
+                                + "."
+                                + tenths % 10
+                                + "s",
+                        w / 2,
+                        163,
+                        12,
+                        castColor);
+                DrawRectangle(w / 2 - 154, 180, 308, 3, Menu.LINE);
+                DrawRectangle(
+                        w / 2 - 154,
+                        180,
+                        Math.round(
+                                308
+                                        * AttackTelegraph.progress(
+                                                enemy.attackTime, enemy.attackDuration())),
+                        3,
+                        castColor);
+            } else {
+                Menu.center(enemy.enraged() ? "PHASE II" : "PHASE I", w / 2, 164, 12, Menu.MUTED);
+            }
+        }
         if (noticeTime > 0 && state == GameState.PLAYING) {
             int nw = 270, ny = progress.fieldEvent().visible() ? 462 : 338;
             int nh = Menu.wrappedHeight(notice, nw - 24, 12) + 20;
