@@ -4,6 +4,26 @@ import org.junit.jupiter.api.Test;
 
 class CitizenRoutineTest {
     @Test
+    void neighborsDepartAtDifferentTimesAndChooseDifferentHeadings() {
+        var departures = new java.util.HashSet<Integer>();
+        var directions = new java.util.HashSet<Integer>();
+        var seeds = new java.util.Random(1042);
+        for (CitadelNpc npc : CitadelNpc.values()) {
+            var citizen = new CitizenRoutine(npc, new java.util.Random(seeds.nextLong()));
+            for (int frame = 0; frame < 200; frame++) {
+                citizen.update(.05f, false, (x, z) -> true);
+                if (citizen.walking) {
+                    departures.add(frame);
+                    directions.add(Math.round(citizen.yaw / 45));
+                    break;
+                }
+            }
+        }
+        assertTrue(departures.size() >= 5);
+        assertTrue(directions.size() >= 4);
+    }
+
+    @Test
     void attentionPersistsAtEdgeUntilPlayerLeaves() {
         CitizenRoutine trader = new CitizenRoutine(CitadelNpc.CARAVAN_TRADER);
         assertFalse(trader.attend(3, false));
@@ -15,7 +35,8 @@ class CitizenRoutineTest {
 
     @Test
     void citizensMovePauseForConversationAndRespectObstacles() {
-        CitizenRoutine citizen = new CitizenRoutine(CitadelNpc.SURVIVOR_BRAM);
+        CitizenRoutine citizen =
+                new CitizenRoutine(CitadelNpc.SURVIVOR_BRAM, new java.util.Random(37));
         float x = citizen.x, z = citizen.z;
         for (int i = 0; i < 400; i++) citizen.update(.05f, false, (a, b) -> true);
         assertTrue(Math.hypot(citizen.x - x, citizen.z - z) > .1);
